@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全部商品 - ShopEase</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Shop<span>Ease</span></a>
+      <nav class="nav">
+        <a href="index.html" class="nav-link">首页</a>
+        <a href="products.html" class="nav-link active">全部商品</a>
+      </nav>
+      <div class="header-actions">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="搜索商品..." />
+          <button id="searchBtn" class="btn-icon">🔍</button>
+        </div>
+        <a href="cart.html" class="cart-link">
+          🛒 <span id="cartCount" class="cart-count">0</span>
+        </a>
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+    </div>
+  </header>
+
+  <div class="page-header">
+    <div class="container">
+      <h1 id="pageTitle">全部商品</h1>
+      <div class="breadcrumb">
+        <a href="index.html">首页</a> / <span id="breadcrumbCurrent">全部商品</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="products-layout">
+      <aside class="filter-sidebar">
+        <div class="filter-group">
+          <h3>商品分类</h3>
+          <label><input type="checkbox" value="electronics" class="filter-category"> 数码电子</label>
+          <label><input type="checkbox" value="clothing" class="filter-category"> 服饰鞋包</label>
+          <label><input type="checkbox" value="home" class="filter-category"> 家居生活</label>
+          <label><input type="checkbox" value="beauty" class="filter-category"> 美妆护肤</label>
+        </div>
+        <div class="filter-group">
+          <h3>价格区间</h3>
+          <div class="price-range">
+            <input type="number" id="priceMin" placeholder="最低价">
+            <span>-</span>
+            <input type="number" id="priceMax" placeholder="最高价">
+          </div>
+          <button class="btn btn-sm btn-primary" style="margin-top:12px" id="priceFilterBtn">筛选</button>
+        </div>
+      </aside>
+
+      <main>
+        <div class="products-toolbar">
+          <span class="result-count" id="resultCount">共 0 件商品</span>
+          <select class="sort-select" id="sortSelect">
+            <option value="default">默认排序</option>
+            <option value="price-asc">价格从低到高</option>
+            <option value="price-desc">价格从高到低</option>
+            <option value="rating">好评优先</option>
+          </select>
+        </div>
+        <div class="product-grid" id="productList"></div>
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <h3>Shop<span>Ease</span></h3>
+        <p>精选好物，品质生活。</p>
+      </div>
+      <div class="footer-col">
+        <h4>快速链接</h4>
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="products.html">全部商品</a></li>
+          <li><a href="cart.html">购物车</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>客户服务</h4>
+        <ul>
+          <li><a href="#">帮助中心</a></li>
+          <li><a href="#">退换货政策</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>联系我们</h4>
+        <ul>
+          <li>邮箱: support@shopease.com</li>
+          <li>电话: 400-888-0000</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container"><p>&copy; 2026 ShopEase. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      initProductsPage();
+      updateCartCount();
+    });
+  </script>
+</body>
+</html>
